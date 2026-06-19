@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Deriv Login App</title>
+</head>
+
+<body>
+  <h2>Deriv Simple Login</h2>
+
+  <button onclick="login()">Login with Deriv</button>
+
+  <div id="dashboard" style="display:none; margin-top:20px;">
+    <h3>Dashboard</h3>
+    <p id="status">Not logged in</p>
+  </div>
+
+  <script>
+    const APP_ID = "33B3UMowa8rXOOS2agHTC";
+
+    function login() {
+      const url = "https://oauth.deriv.com/oauth2/authorize?app_id=" + APP_ID;
+      window.location.href = url;
+    }
+
+    // when user comes back from Deriv
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+
+    if (token) {
+      document.getElementById("dashboard").style.display = "block";
+      document.getElementById("status").innerText = "Login successful!";
+    }
+  </script>
+
+</body>
+</html>
